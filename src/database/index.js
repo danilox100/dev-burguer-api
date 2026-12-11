@@ -26,8 +26,11 @@ class Database {
   }
 
   mongo() {
-    this.mongooseConnection = mongoose.connect('mongodb://localhost:27017/devburguer')
-  }
+  mongoose
+    .connect(process.env.MONGO_URL || 'mongodb://localhost:27017/devburguer')
+    .then(() => console.log('MongoDB conectado'))
+    .catch((err) => console.error('Erro no MongoDB:', err.message));
+}
 }
 
 export default new Database();

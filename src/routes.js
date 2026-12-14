@@ -19,6 +19,8 @@ const upload = multer(multerConfig);
 // Rotas públicas
 routes.post('/users', UserController.store);
 routes.post('/sessions', SessionController.store);
+routes.get('/products', ProductController.index);
+routes.get('/categories', CategoryController.index);
 
 // Middleware de autenticação
 routes.use(authMiddleware);
@@ -38,8 +40,6 @@ routes.put(
   ProductController.update
 );
 
-routes.get('/products', ProductController.index);
-
 // Categories
 routes.post(
   '/categories',
@@ -54,8 +54,6 @@ routes.put(
   upload.single('file'),
   CategoryController.update
 );
-
-routes.get('/categories', CategoryController.index);
 
 // Orders
 routes.post(
